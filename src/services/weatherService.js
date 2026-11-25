@@ -3,7 +3,7 @@ const BASE_URL = "https://api.openweathermap.org/data/2.5";
 
 export const getWeather = async (city)=>{
     const cityWeather = encodeURIComponent(city);
-    const response = await fetch(`${BASE_URL}/weather?q=${cityWeather}&units=metric&appid=${API_KEY}`); // i know this is wrong
+    const response = await fetch(`${BASE_URL}/weather?q=${cityWeather}&units=metric&appid=${API_KEY}`); // i know this is working :)
     
     if(!response.ok){
         throw new Error(`Request Failed: ${response.status}`);
@@ -17,3 +17,4 @@ export const getWeather = async (city)=>{
 
 };
 
+getWeather("Londonnnnn").then((data) => console.log(data));

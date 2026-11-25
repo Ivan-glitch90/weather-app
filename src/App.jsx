@@ -6,7 +6,8 @@ import './App.css'
 import { getWeather } from "./services/weatherService";
 getWeather("New York").then((data) => console.log(data));
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(1)
+  const [isCelsius,setisCelsius] = useState(true)
 
   return (
     <>
@@ -28,6 +29,23 @@ function App() {
           onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
+        </button>
+   {/* button to reset: */}
+    <button
+          type="button"
+          className="counter"
+          onClick={() => setCount((0))}
+        >
+          Reset to 0
+        </button>
+
+        {/* button to flip */}
+    <button
+          type="button"
+          className="counter"
+          onClick={() => setisCelsius((!isCelsius))}
+        >
+          {isCelsius ? "Celsius" : "Fahrenheit"}
         </button>
       </section>
 
