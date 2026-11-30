@@ -1,7 +1,7 @@
 import { useState } from "react";
 import SearchBar from "./components/SearchBar";
 import { getWeather } from "./services/weatherService";
-
+import CurrentWeather from "./components/CurrentWeather"
 
 const getErrorMessage = (err) => {
   if (err.status === 404) { return "City not found. Please check the spelling." };
@@ -47,7 +47,7 @@ function App() {
       {error && <p>{error}</p>}
       {weather && (
         <p>
-          {weather.name}: {weather.main.temp}°C
+          {weather && <CurrentWeather weather={weather} />}
         </p>
       )}
     </main>
