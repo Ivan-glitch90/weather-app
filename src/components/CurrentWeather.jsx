@@ -1,5 +1,5 @@
 function CurrentWeather({ weather }) {
-    // TODO 1: get the icon code. Careful, weather.weather is an ARRAY (drill #3!)
+
     const iconCode = weather.weather[0].icon;
     const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
 

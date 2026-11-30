@@ -2,6 +2,9 @@ import { useState } from "react";
 import SearchBar from "./components/SearchBar";
 import { getWeather } from "./services/weatherService";
 import CurrentWeather from "./components/CurrentWeather"
+import { formatTemp } from "./utils/formatTemp";
+console.log(formatTemp(12.4, true), formatTemp(12.4, false));
+
 
 const getErrorMessage = (err) => {
   if (err.status === 404) { return "City not found. Please check the spelling." };
@@ -45,11 +48,8 @@ function App() {
 
       {isLoading && <p>Loading...</p>}
       {error && <p>{error}</p>}
-      {weather && (
-        <p>
-          {weather && <CurrentWeather weather={weather} />}
-        </p>
-      )}
+      {weather && <CurrentWeather weather={weather} />}
+
     </main>
   );
 }
