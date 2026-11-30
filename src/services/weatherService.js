@@ -6,7 +6,9 @@ export const getWeather = async (city) => {
     const response = await fetch(`${BASE_URL}/weather?q=${cityWeather}&units=metric&appid=${API_KEY}`); // i know this is working :)
 
     if (!response.ok) {
-        throw new Error(`Request Failed: ${response.status}`);
+        const error = new Error("Request failed");
+        error.status = response.status;
+        throw error;
     };
     const data = await response.json();
 
