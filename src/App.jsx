@@ -1,9 +1,7 @@
 import { useState } from "react";
 import SearchBar from "./components/SearchBar";
 import { getWeather } from "./services/weatherService";
-import CurrentWeather from "./components/CurrentWeather"
-import { formatTemp } from "./utils/formatTemp";
-console.log(formatTemp(12.4, true), formatTemp(12.4, false));
+import CurrentWeather from "./components/CurrentWeather";
 
 
 const getErrorMessage = (err) => {
@@ -20,6 +18,7 @@ function App() {
   const [weather, setWeather] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [isCelsius, setIsCelsius] = useState(false);
 
   const handleSearch = async (city) => {
     setIsLoading(true);
@@ -45,10 +44,16 @@ function App() {
     <main>
       <h1>Forecast App</h1>
       <SearchBar onSearch={handleSearch} />
+      <button
+        type="button"
+        onClick={() => setIsCelsius(!isCelsius)}
+      >
+        {isCelsius ? "Celsius" : "Fahrenheit"}
+      </button>
 
       {isLoading && <p>Loading...</p>}
       {error && <p>{error}</p>}
-      {weather && <CurrentWeather weather={weather} />}
+      {weather && <CurrentWeather weather={weather} isCelsius={isCelsius} />}
 
     </main>
   );
