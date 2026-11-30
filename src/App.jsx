@@ -20,6 +20,7 @@ function App() {
   const [error, setError] = useState("");
   const [isCelsius, setIsCelsius] = useState(false);
 
+
   const handleSearch = async (city) => {
     setIsLoading(true);
     setError("");

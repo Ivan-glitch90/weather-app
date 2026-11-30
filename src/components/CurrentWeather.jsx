@@ -1,4 +1,5 @@
 import { formatTemp } from "../utils/formatTemp";
+import { formatSpeed } from "../utils/formatSpeed";
 
 function CurrentWeather({ weather, isCelsius }) {
 
@@ -11,9 +12,9 @@ function CurrentWeather({ weather, isCelsius }) {
             <img src={iconUrl} alt={weather.weather[0].description} />
             <p>{formatTemp(weather.main.temp, isCelsius)}</p>
             <p>{weather.weather[0].description}</p>
-            <p>Feels like:{formatTemp(weather.main.feels_like, isCelsius)}</p>
+            <p>Feels like: {formatTemp(weather.main.feels_like, isCelsius)}</p>
             <p>Humidity: {weather.main.humidity}%</p>
-            <p>Wind: {weather.wind.speed} m/s</p>
+            <p>Wind: {formatSpeed(weather.wind.speed, isCelsius)}</p>
         </section>
     );
 }
