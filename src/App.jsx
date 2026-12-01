@@ -2,7 +2,8 @@ import { useState } from "react";
 import SearchBar from "./components/SearchBar";
 import { getWeather } from "./services/weatherService";
 import CurrentWeather from "./components/CurrentWeather";
-
+import { getForecast } from "./services/weatherService";
+import { getDailyForecast } from "./utils/getDailyForecast";
 
 const getErrorMessage = (err) => {
   if (err.status === 404) { return "City not found. Please check the spelling." };
@@ -19,7 +20,8 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [isCelsius, setIsCelsius] = useState(false);
-
+  const [forecast, setForecast] = useState(null);
+  console.log("forecast:", forecast);
 
   const handleSearch = async (city) => {
     setIsLoading(true);
@@ -27,11 +29,15 @@ function App() {
     try {
       const data = await getWeather(city);
       setWeather(data);
+      const forecastData = await getForecast(city);
+      setForecast(getDailyForecast(forecastData.list));
+
     }
     catch (err) {
       console.error(err);
       setError(getErrorMessage(err));
       setWeather(null);
+      setForecast(null);
     }
     finally {
       setIsLoading(false);
