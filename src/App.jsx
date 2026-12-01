@@ -4,6 +4,7 @@ import { getWeather } from "./services/weatherService";
 import CurrentWeather from "./components/CurrentWeather";
 import { getForecast } from "./services/weatherService";
 import { getDailyForecast } from "./utils/getDailyForecast";
+import Forecast from "./components/Forecast";
 
 const getErrorMessage = (err) => {
   if (err.status === 404) { return "City not found. Please check the spelling." };
@@ -21,7 +22,7 @@ function App() {
   const [error, setError] = useState("");
   const [isCelsius, setIsCelsius] = useState(false);
   const [forecast, setForecast] = useState(null);
-  console.log("forecast:", forecast);
+
 
   const handleSearch = async (city) => {
     setIsLoading(true);
@@ -61,6 +62,7 @@ function App() {
       {isLoading && <p>Loading...</p>}
       {error && <p>{error}</p>}
       {weather && <CurrentWeather weather={weather} isCelsius={isCelsius} />}
+      {forecast && <Forecast forecast={forecast} />}
 
     </main>
   );
