@@ -9,7 +9,7 @@ body {
   min-height: 100vh;
   /* at least the full screen height */
   font-family: system-ui, sans-serif;
-  color: #8da9c4;
+  color: #1e293b;
   background: linear-gradient(180deg, #8da9c4, #f8fafc);
   /* light blue fading to white */
 }

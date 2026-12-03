@@ -171,3 +171,15 @@ main h2 {
     /* match the search group */
   }
 }
+
+.forecast-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  /* add to your existing rule */
+}
+
+.forecast-card:hover {
+  transform: translateY(-10px);
+  /* lift up 4px */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  /* deeper shadow = "floating" */
+}
