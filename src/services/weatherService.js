@@ -34,3 +34,4 @@ export const getForecast = async (city) => {
     return data;
 
 };
+

@@ -62,10 +62,13 @@ function App() {
       {isLoading && <p>Loading...</p>}
       {error && <p>{error}</p>}
       {weather && <CurrentWeather weather={weather} isCelsius={isCelsius} />}
-      {forecast && <Forecast forecast={forecast} />}
+      {forecast && <Forecast forecast={forecast} isCelsius={isCelsius} />}
+
 
     </main>
   );
 }
 
 export default App;
+
+
