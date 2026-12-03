@@ -7,10 +7,10 @@ function CurrentWeather({ weather, isCelsius }) {
     const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
 
     return (
-        <section>
+        <section className="current-weather">
             <h2>{weather.name}</h2>
             <img src={iconUrl} alt={weather.weather[0].description} />
-            <p>{formatTemp(weather.main.temp, isCelsius)}</p>
+            <p className="temp">{formatTemp(weather.main.temp, isCelsius)}</p>
             <p>{weather.weather[0].description}</p>
             <p>Feels like: {formatTemp(weather.main.feels_like, isCelsius)}</p>
             <p>Humidity: {weather.main.humidity}%</p>

@@ -50,23 +50,31 @@ function App() {
 
 
   return (
-    <main>
-      <h1>Forecast App</h1>
-      <SearchBar onSearch={handleSearch} />
-      <button
-        type="button"
-        onClick={() => setIsCelsius(!isCelsius)}
-      >
-        {isCelsius ? "Celsius" : "Fahrenheit"}
-      </button>
+    <>
+      <header className="app-header">
+        <h1>Forecast App</h1>
+      </header>
 
-      {isLoading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
-      {weather && <CurrentWeather weather={weather} isCelsius={isCelsius} />}
-      {forecast && <Forecast forecast={forecast} isCelsius={isCelsius} />}
+      <main>
+        <div className="controls">
+          <SearchBar onSearch={handleSearch} />
+          <button className="unit-toggle"
+            type="button"
+            onClick={() => setIsCelsius(!isCelsius)}
+          >
+            {isCelsius ? "Celsius" : "Fahrenheit"}
+          </button>
+        </div>
 
 
-    </main>
+        {isLoading && <p>Loading...</p>}
+        {error && <p>{error}</p>}
+        {weather && <CurrentWeather weather={weather} isCelsius={isCelsius} />}
+        {forecast && <Forecast forecast={forecast} isCelsius={isCelsius} />}
+
+
+      </main>
+    </>
   );
 }
 

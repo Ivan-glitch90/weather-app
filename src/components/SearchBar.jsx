@@ -14,8 +14,8 @@ function SearchBar({ onSearch }) {
     onSearch(cleanCity);
   };
   return (
-    <form onSubmit={handleSubmit}>
-      <input
+    <form className="search-bar" onSubmit={handleSubmit}>
+      <input aria-label="City name"
         type="text"
         placeholder="Search for a city..."
         value={text}
