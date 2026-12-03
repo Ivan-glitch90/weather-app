@@ -5,7 +5,7 @@ function ForecastDay({ day, isCelsius }) {
     const iconUrl = `https://openweathermap.org/img/wn/${day.weather[0].icon}@2x.png`;
 
     return (
-        <li>
+        <li className="forecast-card">
             <h3>{dayName}</h3>
             <img src={iconUrl} alt={day.weather[0].icon} />
             <p>{formatTemp(day.main.temp, isCelsius)}</p>

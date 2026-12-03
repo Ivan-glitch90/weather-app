@@ -5,6 +5,7 @@ import CurrentWeather from "./components/CurrentWeather";
 import { getForecast } from "./services/weatherService";
 import { getDailyForecast } from "./utils/getDailyForecast";
 import Forecast from "./components/Forecast";
+import "./styles/App.css";
 
 const getErrorMessage = (err) => {
   if (err.status === 404) { return "City not found. Please check the spelling." };

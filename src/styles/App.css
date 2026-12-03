@@ -1,0 +1,31 @@
+/* Center the whole app and stop it from getting too wide */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  /* "auto" on the sides = centered */
+  padding: 1rem;
+  text-align: center;
+}
+
+/* The list that holds the 5 cards */
+.forecast-list {
+  list-style: none;
+  /* removes the bullet points */
+  padding: 0;
+  display: flex;
+  /* cards side by side in a row */
+  flex-wrap: wrap;
+  /* on small screens, wrap to the next line */
+  justify-content: center;
+  gap: 1rem;
+  /* space between cards */
+}
+
+/* Each card */
+.forecast-card {
+  background: #eef3f8;
+  border-radius: 12px;
+  /* rounded corners */
+  padding: 1rem;
+  width: 100px;
+}
